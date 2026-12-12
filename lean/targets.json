@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-235716-19B9-HannaA393173ModuloFourConjecture",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $A(x)=\\sum_{n\\ge 0}a(n)x^n$ be the generating series of OEIS A393173. It is specified by $a(0)=1$ and the equations\n\\[\n[x^m](A(x)-m^2x)^{-1}=0 \\qquad \\text{for every integer }m\\ge 1.\n\\]\nProve or disprove that for every nonnegative integer $n$,\n\\[\na(n)\\equiv 2\\pmod{4}\n\\quad\\Longleftrightarrow\\quad\n\\exists\\,r,s\\in\\mathbb{Z}_{\\ge 0}\\quad\n\\bigl(r<s\\ \\text{and}\\ n=2(2^r+2^s)\\bigr).\n\\]\nThe condition on the right says that the exact half of $n$ is a sum of two distinct powers of two, as listed in OEIS A018900.",
+          "title": "Hanna’s modulo four conjecture for OEIS A393173",
+          "value": "The conjecture identifies exactly which coefficients of the generating series have remainder two upon division by four, in terms of the binary expansion of their indices."
+        },
+        "zh": {
+          "statement": "设 $A(x)=\\sum_{n\\ge 0}a(n)x^n$ 是 OEIS A393173 的生成级数。该级数由 $a(0)=1$ 和以下等式确定。\n\\[\n[x^m](A(x)-m^2x)^{-1}=0 \\qquad \\text{对每个整数 }m\\ge 1.\n\\]\n证明或反驳以下断言。对每个非负整数 $n$，\n\\[\na(n)\\equiv 2\\pmod{4}\n\\quad\\Longleftrightarrow\\quad\n\\exists\\,r,s\\in\\mathbb{Z}_{\\ge 0}\\quad\n\\bigl(r<s\\ \\text{且}\\ n=2(2^r+2^s)\\bigr).\n\\]\n右侧条件表示 $n$ 的一半恰为两个不同的二的幂之和。这样的和由 OEIS A018900 列出。",
+          "title": "Hanna 关于 OEIS A393173 的模四猜想",
+          "value": "猜想用下标的二进制展开刻画生成级数中除以四余二的所有系数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul D. Hanna"
+        ],
+        "locator": "Second item under Comments in OEIS entry A393173.",
+        "path": "README.md",
+        "prior_credit": "Paul D. Hanna proposed the conjecture in OEIS entry A393173. His entry cites the OEIS sequence of sums of two distinct powers of two.",
+        "revision": "4971c4232574bab52012d3328d60459761b2a7f0",
+        "sha256": "c7bcb74916a64907472f6b6cc880c2e2b0f3e33da8fcab27c1c47f099dad2434"
+      },
+      "state": "preparing",
+      "target_digest": "beec3e81e1f46681778543929f59eb92f3fd14eb8c13cde17c04d232fe46700d"
+    }
+  }
 }
