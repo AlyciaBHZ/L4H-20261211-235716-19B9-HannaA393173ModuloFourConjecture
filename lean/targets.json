@@ -24,6 +24,30 @@
           "value": "猜想用下标的二进制展开刻画生成级数中除以四余二的所有系数。"
         }
       },
+      "review": {
+        "boundary_cases": "The defining inverse equations start at degree one. The conjecture includes degree zero, where both sides are false, and all odd indices, for which the doubled sum has no witness.",
+        "correspondence": {
+          "conclusion": "At every nonnegative index the coefficient has an integer representative. That integer has remainder two modulo four exactly when the index equals twice the sum of two powers of two with strictly increasing natural exponents.",
+          "correspondence": "The Lean predicate definesSequence gives the defining equations and normalization. The target requires an existing such series and universally quantifies over the qualifying series and their natural indices.",
+          "definitions": "The ordinary series starts in degree zero with coefficient one. At each positive index, the coefficient at that degree of the inverse after subtracting the index squared times the indeterminate is zero.",
+          "hypotheses": "The coefficient ring used for the formal series is the rational field. The defining equations apply in positive degrees, and the target considers every series satisfying those equations and the normalization.",
+          "reviewer": "site-review-IsBBSef5_bR1k4JXsMhik-eLABo7VKfBBkTGaJMfKXs",
+          "scope": "This is the independent conjecture in the second comment. The first comment concerns odd coefficients in positive degrees and has its own formalization and proof record.",
+          "source_statement": "The second comment of Hanna’s OEIS entry A393173 asks for the equivalence between remainder two modulo four and the exact half of the index being a sum of two distinct powers of two."
+        },
+        "dependencies": "The target imports Mathlib for rational formal power series and integer congruence. The fixed parity result confirms existence and positive-degree integrality for the same defining equations. Degree zero is integral by normalization.",
+        "domains": "The series is over the rationals, degrees and exponents are natural numbers including zero, and the coefficient witnesses are integers embedded into the rational field.",
+        "evidence": {
+          "audit_sha256": "3cdea6609b5f08a31d6266ff29ba75cfaf8b731adbb3775253aefba5fa12ea1a",
+          "owner_pull_request": 1,
+          "proposal_sha256": "755de0a1c28c6433a52d47d294f9630c94797c89e7f0d3d581f9ca973618e16a"
+        },
+        "nonvacuity": "The first conjunct demands existence. The constant coefficient one makes the formal reciprocals well defined, and the inverse coefficient in each positive degree determines the next coefficient from earlier ones.",
+        "preparer": "site-publication-4971c4232574bab52012d3328d60459761b2a7f0",
+        "reviewer": "site-review-IsBBSef5_bR1k4JXsMhik-eLABo7VKfBBkTGaJMfKXs",
+        "source_sha256": "c7bcb74916a64907472f6b6cc880c2e2b0f3e33da8fcab27c1c47f099dad2434",
+        "target_digest": "beec3e81e1f46681778543929f59eb92f3fd14eb8c13cde17c04d232fe46700d"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "4971c4232574bab52012d3328d60459761b2a7f0",
         "sha256": "c7bcb74916a64907472f6b6cc880c2e2b0f3e33da8fcab27c1c47f099dad2434"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "beec3e81e1f46681778543929f59eb92f3fd14eb8c13cde17c04d232fe46700d"
     }
   }

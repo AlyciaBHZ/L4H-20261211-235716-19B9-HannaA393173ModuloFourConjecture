@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $A(x)=\\sum_{n\\ge 0}a(n)x^n$ be the generating series of OEIS A393173. It is specified by $a(0)=1$ and the equations",
+      "id": "normalized-series",
+      "lean_fragment": "  let definesSequence (A : PowerSeries ℚ) : Prop :=\n    PowerSeries.constantCoeff A = 1 ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\[\n[x^m](A(x)-m^2x)^{-1}=0 \\qquad \\text{for every integer }m\\ge 1.\n\\]",
+      "id": "inverse-coefficient-equations",
+      "lean_fragment": "      ∀ n : ℕ, 1 ≤ n →\n        PowerSeries.coeff n\n          (A - PowerSeries.C ((n : ℚ) ^ 2) * PowerSeries.X)⁻¹ = 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The equations define a formal power series over $\\mathbb{Q}$. The reciprocal is a formal power series because the constant coefficient of each denominator is one.",
+      "id": "normalized-series-existence",
+      "lean_fragment": "  (∃ A : PowerSeries ℚ, definesSequence A) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The coefficient at each positive degree is determined by the earlier coefficients, and this recursion gives integer coefficients.",
+      "id": "integer-coefficients",
+      "lean_fragment": "    ∀ A : PowerSeries ℚ, definesSequence A → ∀ n : ℕ,\n      ∃ a : ℤ, PowerSeries.coeff n A = (a : ℚ) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove or disprove that for every nonnegative integer $n$,\n\\[\na(n)\\equiv 2\\pmod{4}\n\\quad\\Longleftrightarrow\\quad\n\\exists\\,r,s\\in\\mathbb{Z}_{\\ge 0}\\quad\n\\bigl(r<s\\ \\text{and}\\ n=2(2^r+2^s)\\bigr).\n\\]\nThe condition on the right says that the exact half of $n$ is a sum of two distinct powers of two, as listed in OEIS A018900.",
+      "id": "modulo-four-equivalence",
+      "lean_fragment": "    ∀ A : PowerSeries ℚ, definesSequence A → ∀ n : ℕ,\n      ∃ a : ℤ, PowerSeries.coeff n A = (a : ℚ) ∧\n        (Int.ModEq 4 a 2 ↔\n          ∃ r s : ℕ, r < s ∧ n = 2 * ((2 : ℕ) ^ r + (2 : ℕ) ^ s))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-4971c4232574bab52012d3328d60459761b2a7f0",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement gives the normalized inverse coefficient equations, requires that they admit a series, and states both directions of the residue test for every nonnegative index using its integer coefficient.",
+      "credit": "Paul D. Hanna is credited for the conjecture in the second comment of his OEIS entry A393173. The comment cites OEIS A018900 for the sums of two distinct powers of two.",
+      "motivation": "Hanna asks whether the coefficients with remainder two upon division by four are exactly those whose index is twice a sum of two distinct powers of two.",
+      "statement": "Let $A(x)=\\sum_{n\\ge 0}a(n)x^n$ be the generating series of OEIS A393173. It is specified by $a(0)=1$ and the equations\n\\[\n[x^m](A(x)-m^2x)^{-1}=0 \\qquad \\text{for every integer }m\\ge 1.\n\\]\nProve or disprove that for every nonnegative integer $n$,\n\\[\na(n)\\equiv 2\\pmod{4}\n\\quad\\Longleftrightarrow\\quad\n\\exists\\,r,s\\in\\mathbb{Z}_{\\ge 0}\\quad\n\\bigl(r<s\\ \\text{and}\\ n=2(2^r+2^s)\\bigr).\n\\]\nThe condition on the right says that the exact half of $n$ is a sum of two distinct powers of two, as listed in OEIS A018900.",
+      "title": "Hanna’s modulo four conjecture for OEIS A393173"
+    },
+    "zh": {
+      "contribution": "形式化保留常数项归一化和倒数系数方程，要求级数存在，并用每个非负下标处的整数系数陈述模四判据的两个方向。",
+      "credit": "模四猜想由 Paul D. Hanna 在整数数列在线百科全书条目 A393173 的第二条评论中提出。评论引用条目 A018900 来指明两个不同的二的幂之和。",
+      "motivation": "Hanna 想知道系数除以四余二的下标，是否恰好是两个不同的二的幂之和的两倍。",
+      "statement": "设 $A(x)=\\sum_{n\\ge 0}a(n)x^n$ 是 OEIS A393173 的生成级数。该级数由 $a(0)=1$ 和以下等式确定。\n\\[\n[x^m](A(x)-m^2x)^{-1}=0 \\qquad \\text{对每个整数 }m\\ge 1.\n\\]\n证明或反驳以下断言。对每个非负整数 $n$，\n\\[\na(n)\\equiv 2\\pmod{4}\n\\quad\\Longleftrightarrow\\quad\n\\exists\\,r,s\\in\\mathbb{Z}_{\\ge 0}\\quad\n\\bigl(r<s\\ \\text{且}\\ n=2(2^r+2^s)\\bigr).\n\\]\n右侧条件表示 $n$ 的一半恰为两个不同的二的幂之和。这样的和由 OEIS A018900 列出。",
+      "title": "Hanna 关于 OEIS A393173 的模四猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-235716-19B9-HannaA393173ModuloFourConjecture",
+  "review_scope": {
+    "boundary_cases": "The defining inverse equations start at degree one. The conjecture includes degree zero, where both sides are false, and all odd indices, for which the doubled sum has no witness.",
+    "correspondence": {
+      "conclusion": "At every nonnegative index the coefficient has an integer representative. That integer has remainder two modulo four exactly when the index equals twice the sum of two powers of two with strictly increasing natural exponents.",
+      "correspondence": "The Lean predicate definesSequence gives the defining equations and normalization. The target requires an existing such series and universally quantifies over the qualifying series and their natural indices.",
+      "definitions": "The ordinary series starts in degree zero with coefficient one. At each positive index, the coefficient at that degree of the inverse after subtracting the index squared times the indeterminate is zero.",
+      "hypotheses": "The coefficient ring used for the formal series is the rational field. The defining equations apply in positive degrees, and the target considers every series satisfying those equations and the normalization.",
+      "reviewer": "site-review-IsBBSef5_bR1k4JXsMhik-eLABo7VKfBBkTGaJMfKXs",
+      "scope": "This is the independent conjecture in the second comment. The first comment concerns odd coefficients in positive degrees and has its own formalization and proof record.",
+      "source_statement": "The second comment of Hanna’s OEIS entry A393173 asks for the equivalence between remainder two modulo four and the exact half of the index being a sum of two distinct powers of two."
+    },
+    "dependencies": "The target imports Mathlib for rational formal power series and integer congruence. The fixed parity result confirms existence and positive-degree integrality for the same defining equations. Degree zero is integral by normalization.",
+    "domains": "The series is over the rationals, degrees and exponents are natural numbers including zero, and the coefficient witnesses are integers embedded into the rational field.",
+    "nonvacuity": "The first conjunct demands existence. The constant coefficient one makes the formal reciprocals well defined, and the inverse coefficient in each positive degree determines the next coefficient from earlier ones.",
+    "preparer": "site-publication-4971c4232574bab52012d3328d60459761b2a7f0",
+    "reviewer": "site-review-IsBBSef5_bR1k4JXsMhik-eLABo7VKfBBkTGaJMfKXs",
+    "source_sha256": "c7bcb74916a64907472f6b6cc880c2e2b0f3e33da8fcab27c1c47f099dad2434",
+    "target_digest": "beec3e81e1f46681778543929f59eb92f3fd14eb8c13cde17c04d232fe46700d"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "Second item under Comments in OEIS entry A393173.",
+    "path": "README.md",
+    "prior_credit": "Paul D. Hanna proposed the conjecture in OEIS entry A393173. His entry cites the OEIS sequence of sums of two distinct powers of two.",
+    "revision": "4971c4232574bab52012d3328d60459761b2a7f0",
+    "sha256": "c7bcb74916a64907472f6b6cc880c2e2b0f3e33da8fcab27c1c47f099dad2434"
+  },
+  "source_digest": "c7bcb74916a64907472f6b6cc880c2e2b0f3e33da8fcab27c1c47f099dad2434",
+  "sources": {
+    "README.md": {
+      "sha256": "c7bcb74916a64907472f6b6cc880c2e2b0f3e33da8fcab27c1c47f099dad2434"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let definesSequence (A : PowerSeries ℚ) : Prop :=\n    PowerSeries.constantCoeff A = 1 ∧\n      ∀ n : ℕ, 1 ≤ n →\n        PowerSeries.coeff n\n          (A - PowerSeries.C ((n : ℚ) ^ 2) * PowerSeries.X)⁻¹ = 0\n  (∃ A : PowerSeries ℚ, definesSequence A) ∧\n    ∀ A : PowerSeries ℚ, definesSequence A → ∀ n : ℕ,\n      ∃ a : ℤ, PowerSeries.coeff n A = (a : ℚ) ∧\n        (Int.ModEq 4 a 2 ↔\n          ∃ r s : ℕ, r < s ∧ n = 2 * ((2 : ℕ) ^ r + (2 : ℕ) ^ s))\n",
+    "state": "preparing",
+    "target_digest": "beec3e81e1f46681778543929f59eb92f3fd14eb8c13cde17c04d232fe46700d"
+  },
+  "target_id": "proposition"
+}

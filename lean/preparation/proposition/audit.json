@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The series starts at degree zero. Its constant term is set by normalization, while the inverse equations start at degree one.",
+      "clause": "normalized-series",
+      "conclusion": "The equation for the constant coefficient preserves the specified initial term and fixes the branch of the inverse recurrence.",
+      "definitions": "The generating series has one coefficient per natural degree. Lean represents the series over the rational field and reads its constant coefficient directly.",
+      "dependencies": "The rational formal series types and their constant coefficient operation are supplied by Mathlib. The source offset and example specify the initial condition.",
+      "hypotheses": "Hanna’s example and the first listed value fix the constant coefficient at one, consistent with the offset of zero.",
+      "nonvacuity": "The source provides an actual normalized series, and the fixed existence result applies to the same normalization and defining equation.",
+      "quantifiers": "The local predicate accepts any rational formal power series, and every candidate series must meet the same normalization.",
+      "scope_and_credit": "The normalization is part of Hanna’s definition of A393173 and is common to both comments. The second comment uses this same series.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Index one is the first constrained degree. Degree zero is excluded by the guard and has its coefficient prescribed by the normalization.",
+      "clause": "inverse-coefficient-equations",
+      "conclusion": "The extracted coefficient is at the very index whose square defines the shift. Its value is required to be zero, as in the first displayed formula of the OEIS entry.",
+      "definitions": "The scalar given by the square of the index is embedded as a constant series and multiplied by the indeterminate. The result is subtracted before taking the inverse.",
+      "dependencies": "The inverse and coefficient operations take place in Mathlib’s rational formal series ring. The source is the first formula of the OEIS entry.",
+      "hypotheses": "The normalization gives the subtracted series constant term one because the shift contributes zero in degree zero. The formal reciprocal therefore exists.",
+      "nonvacuity": "At each positive degree the inverse coefficient depends on the current series coefficient with coefficient negative one, so the equation determines a coefficient at that degree.",
+      "quantifiers": "The defining equation is imposed once at every positive natural index. The positive integer mentioned in the README is the index used in the Lean guard.",
+      "scope_and_credit": "The squared shift is Hanna’s defining equation for A393173. The neighbouring entry A393170 has its own defining equation with a linear shift.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The initial coefficient is one. At each later degree the defining equation fixes the next coefficient from the degrees already determined.",
+      "clause": "normalized-series-existence",
+      "conclusion": "Existence makes the series invoked in the source explicit and ensures that the universal conjecture applies to an actual series.",
+      "definitions": "A series witness has constant coefficient one and satisfies every inverse coefficient equation at positive degrees.",
+      "dependencies": "Mathlib provides the ambient series ring. The registered parity source supplies independent evidence of the existence and uniqueness of the normalized series.",
+      "hypotheses": "The constant term of every shifted denominator is one. It is a unit and the successive coefficients are determined in the formal series ring.",
+      "nonvacuity": "The fixed parity result includes existence for this same normalized predicate. Its fixed point construction also identifies the unique rational series.",
+      "quantifiers": "The first conjunct asserts that at least one rational series satisfies the predicate. The second conjunct applies to every rational series satisfying it.",
+      "scope_and_credit": "Hanna presents a specified generating series. The explicit existence conjunct records the referent of the conjecture and preserves the original attribution.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The witness at index zero is one. The same universal conclusion includes every positive index without a sign restriction on the integer witness.",
+      "clause": "integer-coefficients",
+      "conclusion": "The witness is the source sequence coefficient as an integer, which is the object used by the congruence in the next part of the goal.",
+      "definitions": "The selected integer maps to the rational series coefficient. The embedding of integers in the rationals makes that witness unique.",
+      "dependencies": "This obligation uses Mathlib’s coefficient operation and integer embedding. The fixed parity result directly supplies positive-degree integrality, and the normalization covers zero.",
+      "hypotheses": "The normalization supplies the integer initial value. At positive degrees the unit constant term lets the inverse recursion determine the coefficient from earlier integer data and the integer shift.",
+      "nonvacuity": "An integral normalized solution exists by the fixed result’s construction. Normalized uniqueness identifies each rational solution with its rational image.",
+      "quantifiers": "Each rational series satisfying the definition has an integer witness at every natural index, including zero.",
+      "scope_and_credit": "The conjecture in Hanna’s entry uses integer remainders. Making integrality explicit justifies applying that predicate to the coefficients of a rational series.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At zero both sides are false because the coefficient is one and the doubled sum is at least six. At odd indices the exact-half condition is false and the conjecture requires the corresponding exclusion.",
+      "clause": "modulo-four-equivalence",
+      "conclusion": "Both implications of the second comment are retained. A coefficient with remainder two yields the two powers, and an index of the stated form yields remainder two.",
+      "definitions": "Integer congruence uses modulus four and residue two. Strictly increasing exponents encode two distinct powers of two. Equality to twice their sum gives the exact half condition.",
+      "dependencies": "The mathematical comparison uses the definition of A393173 and the A018900 description linked by the original comment. Mathlib supplies integer congruence and natural powers.",
+      "hypotheses": "The universally considered series satisfies both the normalization and the inverse coefficient equations. The integer in the congruence is fixed by equality with the rational coefficient.",
+      "nonvacuity": "Existence of the normalized series and the unique integer witness make the left side meaningful at every index. From the source example the degree six coefficient has remainder two, and six is twice the sum of one and two.",
+      "quantifiers": "The congruence equivalence applies to every qualifying series and every natural index. Its right side has two existentially quantified natural exponents.",
+      "scope_and_credit": "Hanna’s second comment explicitly poses this equivalence. The fixed result registered for the first comment proves the separate parity criterion and supplies background facts about the common sequence.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "755de0a1c28c6433a52d47d294f9630c94797c89e7f0d3d581f9ca973618e16a",
+  "repository": "lean4human/L4H-20261211-235716-19B9-HannaA393173ModuloFourConjecture",
+  "reviewer_operation": "site-review-IsBBSef5_bR1k4JXsMhik-eLABo7VKfBBkTGaJMfKXs",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The source anchors recover both the normalized inverse coefficient definition and the entire second conjecture. The index range begins in degree zero as specified by the offset, generating series and initial values. The formal target states existence and integer coefficients explicitly, following the normalization and inverse recursion. For all indices of every qualifying series, the two implications use the actual integer coefficient and encode the exact half with two distinct natural powers. The first comment is a separately posed parity question with its own proof record.",
+  "source_digest": "c7bcb74916a64907472f6b6cc880c2e2b0f3e33da8fcab27c1c47f099dad2434",
+  "target_id": "proposition"
+}
